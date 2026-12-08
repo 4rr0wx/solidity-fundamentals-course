@@ -111,6 +111,30 @@ contract ProposalContract {
         return proposalIds.length;
     }
 
+    function terminateProposal()
+        external
+        onlyOwner
+        existingProposal(counter)
+        active(counter)
+    {
+        Proposal storage proposal = proposal_history[counter];
+        proposal.is_active = false;
+        emit ProposalClosed(counter, proposal.current_state);
+    }
+
+    function isVoted(address voter) external view returns (bool) {
+        return hasVoted[counter][voter];
+    }
+
+    function getCurrentProposal()
+        external
+        view
+        existingProposal(counter)
+        returns (Proposal memory)
+    {
+        return proposal_history[counter];
+    }
+
     function getProposal(uint256 id)
         external
         view
